@@ -1,282 +1,378 @@
+/* =========================================
+   GLOBAL RESET & BASE STYLES
+   ========================================= */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    align-items: center;
-    font-family: "fantasy";
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  align-items: center;
+  font-family: "fantasy";
 }
 
 body {
-    
-    background-image: url("forest.jpg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-    color: #ffffff;
-    line-height: 1.6;
-}
-
-header {
-    height: 80px;
-    width: 100%;
-    background-color: rgba(1, 50, 32, 0.953);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 50px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    border-top: 3px solid yellowgreen;
-}
-
-header .logo img {
-    height: 60px;
-    width: auto;
-    transition: transform 0.3s ease;
-}
-
-header .logo img:hover {
-    transform: scale(1.1);
-}
-
-header nav {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    width: 100%;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-}
-
-nav ul li {
-    margin-left: 30px;
-}
-
-nav ul li a {
-    color: #fff;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: color 0.3s, transform 0.3s;
-}
-
-nav ul li a:hover {
-    color: #eeff00;
-    transform: scale(1.1); 
-}
-
-@media (max-width: 768px) {
-    header {
-        padding: 0 20px;
-    }
-
-    nav ul li {
-        margin-left: 20px;
-    }
-
-    nav ul li a {
-        font-size: 14px;
-    }
-}
-
-.intro {
-    display: flex;
-    flex-wrap: wrap; 
-    align-items: flex-start;
-    justify-content: space-between;
-    margin: 120px auto 20px auto; 
-    padding: 20px;
-    background-color: rgba(2, 48, 12, 0.6);
-    border-radius: 10px;
-    color: #fff;
-    max-width: 950px;
-}
-
-.intro-image img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 5px;
-}
-
-.intro-text {
-    flex: 1;
-    margin-left: 20px;
-    font-family: 'Arial', sans-serif;
-}
-
-.intro-text h2 {
-    font-size: 2em;
-    color: #EEFF00;
-    margin-bottom: 10px;
-}
-
-.intro-text h4 {
-    font-size: 1.2em;
-    margin-bottom: 20px;
-    font-style: italic;
-}
-
-.intro-text p {
-    font-size: 1.1em;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.intro-text i {
-    font-style: italic;
+  background-image: url("forest.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  color: #ffffff;
+  line-height: 1.6;
 }
 
 hr {
-    border: 1px solid #fff;
-    margin: 20px 0;
-}
-
-/*story section*/
-.story {
-    margin: 120px auto 20px auto;
-    padding: 30px;
-    background-color: hsla(149, 97%, 14%, 0.6);
-    max-width: 70%;
-    border-radius: 10px;
-}
-
-.p1 {
-    width:65%;
-    height:200px;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+  border: 1px solid #fff;
+  margin: 20px 0;
 }
 
 h2 {
-    color:yellow;
+  color: yellow;
 }
 
+/* =========================================
+   HEADER & NAVIGATION BAR
+   ========================================= */
+header {
+  height: 80px;
+  width: 100%;
+  background-color: rgba(1, 50, 32, 0.953);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border-top: 3px solid yellowgreen;
+}
+
+/* Logo sizing & hover zoom effect */
+header .logo img {
+  height: 60px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+header .logo img:hover {
+  transform: scale(1.1);
+}
+
+/* Navigation links layout */
+header nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin-left: 30px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+nav ul li a:hover {
+  color: #eeff00;
+  transform: scale(1.1);
+}
+
+/* =========================================
+   INTRO SECTION (IMAGE + TEXT)
+   ========================================= */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 120px auto 20px auto; /* Top margin clears fixed header */
+  padding: 20px;
+  background-color: rgba(2, 48, 12, 0.6);
+  border-radius: 10px;
+  color: #fff;
+  max-width: 950px;
+}
+
+.intro-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.intro-text {
+  flex: 1;
+  margin-left: 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.intro-text h2 {
+  font-size: 2em;
+  color: #EEFF00;
+  margin-bottom: 10px;
+}
+
+.intro-text h4 {
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.intro-text p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.intro-text i {
+  font-style: italic;
+}
+
+/* =========================================
+   STORY SECTION & PAGINATION BUTTONS
+   ========================================= */
+.story {
+  margin: 120px auto 20px auto;
+  padding: 30px;
+  background-color: hsla(149, 97%, 14%, 0.6);
+  max-width: 70%;
+  border-radius: 10px;
+}
+
+.p1 {
+  width: 65%;
+  height: 200px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* "Next" navigation bar/link */
 .next {
-    margin: 10px auto;
-    padding: 5px 15px; 
-    background-color: rgba(2, 48, 12, 0.6);
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-    max-width: 100%; 
+  margin: 10px auto;
+  padding: 5px 15px;
+  background-color: rgba(2, 48, 12, 0.6);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-width: 100%;
 }
 
 .next a {
-    color: hsl(0, 0%, 100%);
-    text-decoration: none;
-    font-weight: bold;
+  color: hsl(0, 0%, 100%);
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .next a:hover {
-    text-decoration: none;
-    color: #eeff00;
+  text-decoration: none;
+  color: #eeff00;
 }
 
+/* =========================================
+   PARCHMENT CONTENT BOXES (1 & 2 COLUMNS)
+   ========================================= */
+/* Two-column layout box */
 .content1 {
-    padding: 30px;
-    text-align: left;
-    background-color: #F4E1B2;
-    margin: 30px auto;
-    max-width: 950px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    color: #3e3e3e;
-    line-height: 1.8;
-    column-count: 2;
-    column-gap: 30px;
+  padding: 30px;
+  text-align: left;
+  background-color: #F4E1B2;
+  margin: 30px auto;
+  max-width: 950px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  color: #3e3e3e;
+  line-height: 1.8;
+  column-count: 2;
+  column-gap: 30px;
 }
 
 .content1 h2 {
-    color: #2C6B2F;
-    font-size: 1.6em;
-    margin-bottom: 15px;
-    font-weight: bold; 
+  color: #2C6B2F;
+  font-size: 1.6em;
+  margin-bottom: 15px;
+  font-weight: bold;
 }
 
+/* Single-column layout box */
 .content {
-    padding: 30px; 
-    text-align: left; 
-    background-color: #F4E1B2; 
-    margin: 30px auto;
-    max-width: 950px;
-    border-radius: 10px; 
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); 
-    color: #3e3e3e; 
-    line-height: 1.8; 
+  padding: 30px;
+  text-align: left;
+  background-color: #F4E1B2;
+  margin: 30px auto;
+  max-width: 950px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  color: #3e3e3e;
+  line-height: 1.8;
 }
 
 .content p {
-    font-size: 1.1em;
-    font-family: 'Arial', sans-serif; 
-    color: #333;
-    margin-bottom: 15px;
+  font-size: 1.1em;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  margin-bottom: 15px;
 }
 
 .content h2 {
-    color: #2C6B2F; 
-    font-size: 1.6em;
-    margin-bottom: 15px; 
-    font-weight: bold; 
+  color: #2C6B2F;
+  font-size: 1.6em;
+  margin-bottom: 15px;
+  font-weight: bold;
 }
 
 .content ul {
-    padding-left: 20px; 
-    list-style-type: disc; 
+  padding-left: 20px;
+  list-style-type: disc;
 }
 
 .content a {
-    color: #2C6B2F; 
-    text-decoration: none;
-    font-weight: bold;
+  color: #2C6B2F;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .content a:hover {
-    color: #eeff00; 
+  color: #eeff00;
 }
 
+/* =========================================
+   ABOUT US SECTION
+   ========================================= */
+.aboutus {
+  margin: 50px auto 20px auto;
+  padding: 40px;
+  background-color: rgba(2, 48, 12, 0.6);
+  color: #ffffff;
+  max-width: 950px;
+  border-radius: 10px;
+}
+
+.aboutus h2 {
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+  margin-bottom: 30px;
+  font-family: "fantasy";
+}
+
+.aboutus p {
+  font-size: 18px;
+  text-indent: 50px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
 footer {
-    text-align: center;
-    padding: 30px 20px; 
-    background-color: rgb(1, 50, 32);
-    color: #fff; 
-    margin-top: 40px;
-    font-size: 14px; 
-    letter-spacing: 1px; 
-    border-top: 2px solid yellowgreen; 
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  padding: 30px 20px;
+  background-color: rgb(1, 50, 32);
+  color: #fff;
+  margin-top: 40px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  border-top: 2px solid yellowgreen;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 footer p {
-    margin: 0; 
+  margin: 0;
 }
-  
-  .aboutus {
-    margin: 50px auto 20px auto; 
-    padding: 40px;
-    background-color: rgba(2, 48, 12, 0.6);
-    color: #ffffff;
-    max-width: 950px;
-    border-radius: 10px;
+
+/* =========================================
+   MOBILE & TABLET RESPONSIVENESS (<= 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  /* Prevent fixed background zooming/lag on mobile browsers */
+  body {
+    background-attachment: scroll;
   }
 
-  .aboutus h2 {
-    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
-    margin-bottom: 30px;
-    font-family: "fantasy";
-  }  
-  .aboutus p {
-    font-size: 18px;
-    text-indent: 50px;
+  /* Unfix header and stack logo above navigation links */
+  header {
+    height: auto;
+    flex-direction: column;
+    padding: 10px 15px;
+    position: relative;
   }
+
+  header .logo img {
+    height: 45px;
+    margin-bottom: 10px;
+  }
+
+  header nav {
+    justify-content: center;
+  }
+
+  /* Wrap navigation links onto multiple lines if needed */
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav ul li {
+    margin-left: 0;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+  }
+
+  /* Resize all main containers to fit smaller viewports */
+  .intro,
+  .story,
+  .content1,
+  .content,
+  .aboutus {
+    max-width: 92%;
+    margin: 25px auto;
+    padding: 20px;
+  }
+
+  /* Stack intro image above intro text */
+  .intro {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .intro-text {
+    margin-left: 0;
+    margin-top: 15px;
+  }
+
+  .intro-text h2 {
+    font-size: 1.6em;
+  }
+
+  /* Remove fixed height so content flows naturally without clipping */
+  .p1 {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Collapse 2-column parchment box into 1 readable column */
+  .content1 {
+    column-count: 1;
+  }
+
+  /* Reduce paragraph indentation on narrow screens */
+  .aboutus p {
+    font-size: 16px;
+    text-indent: 25px;
+  }
+}
